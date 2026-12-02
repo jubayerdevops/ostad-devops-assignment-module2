@@ -48,7 +48,7 @@ Number the problems in the order **you** found them.
 
 | Problem # | File | Line(s) | What was wrong | How I fixed it | How I found it (command / symptom) |
 |---|---|---|---|---|---|
-| 1 | | | | | |
+| 1 | frontend/package.json | 8 | The build script ran `vite build --outDir build`, so the bundle went to `/web/build`, but `dashboard/Dockerfile` copies `/web/dist`. | Changed `--outDir build` to `--outDir dist`. `dist` is Vite's default and is also what the Dockerfile and `.dockerignore` expect. | `make up` → dashboard image build failed at `COPY --from=web /web/dist /static`: `"/web/dist": not found`. The `npm run build` log showed `build/index.html`. |
 | 2 | | | | | |
 | 3 | | | | | |
 | 4 | | | | | |
