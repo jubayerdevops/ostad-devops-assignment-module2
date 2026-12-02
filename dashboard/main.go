@@ -49,9 +49,10 @@ func main() {
 	factory := informers.NewSharedInformerFactoryWithOptions(clientset, 0,
 		informers.WithNamespace(cfg.Namespace),
 		informers.WithTweakListOptions(func(o *metav1.ListOptions) { o.LabelSelector = cfg.Selector }))
+	
+	podLister := factory.Core().V1().Pods().Lister()
 	factory.Start(ctx.Done())
 	factory.WaitForCacheSync(ctx.Done())
-	podLister := factory.Core().V1().Pods().Lister()
 	listPods := func() ([]*corev1.Pod, error) { return podLister.List(labels.Everything()) }
 
 	// 3. Traffic prober: requests through the Service → which versions really serve users.
