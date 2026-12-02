@@ -43,7 +43,7 @@ spec:                                   # desired state
               value: "5s"               # slow enough for students to watch each step
           readinessProbe:               # "may this pod receive traffic?" (controls Service endpoints)
             httpGet:                    # check over HTTP...
-              path: /ready              # ...this path (503 until STARTUP_DELAY has passed)
+              path: /readyz              # ...this path (503 until STARTUP_DELAY has passed)
               port: http                # ...on the named port
             periodSeconds: 1            # check every second, so Ready shows up quickly
             failureThreshold: 1         # one failed check → not ready
