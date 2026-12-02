@@ -24,7 +24,7 @@ FROM gcr.io/distroless/static-debian12:nonroot
 COPY --from=build /out/dashboard /dashboard
 # the frontend files the Go server serves
 COPY --from=web /web/dist /static
-ENV STATIC_DIR=/web LISTEN=:8081
-EXPOSE 8081
+ENV STATIC_DIR=/static LISTEN=:8080
+EXPOSE 8080
 USER nonroot:nonroot
 ENTRYPOINT ["/dashboard"]
