@@ -76,6 +76,10 @@ Number the problems in the order **you** found them.
 **S2: `kubectl get pods,svc -n color-demo`, dashboard pod `1/1 Running`**
 ![S2](screenshots/S2-pods-svc.png)
 
+**S3: Recreate, `make upgrade TO=v2`: downtime gap (91% unreachable, all v2 pods Starting), then v2 only**
+![S3a](screenshots/S3a-recreate-gap.png)
+![S3b](screenshots/S3b-recreate-v2.png)
+
 ### Grading
 | What | Marks |
 |---|---|
