@@ -35,7 +35,7 @@ spec:                                       # desired state
             - name: POD_SELECTOR            # which pods are "backend boxes"
               value: app=color-backend      # every strategy labels its pods with this
             - name: TARGET_URL              # where the traffic prober sends requests
-              value: http://color-backend:8080/api/color  # the Service named color-backend (DNS name)
+              value: http://color-backend/api/color  # the Service named color-backend (DNS name)
             - name: BACKEND_PORT            # port used to talk to each pod IP directly
               value: "8080"                 # quoted: env values must be strings
             - name: PROBE_RPS               # requests per second sent through the Service
