@@ -86,6 +86,21 @@ Number the problems in the order **you** found them.
 **S5: Rolling Update, `make upgrade TO=v4`: the purple v4 pod never becomes ready, v1 keeps serving 100% (then `make undo`)**
 ![S5](screenshots/S5-rolling-v4-stuck.png)
 
+**S6: Blue/Green: after `make bg-deploy-green`, green is ready but "no traffic"; after `make bg-switch`, 100% green**
+![S6a](screenshots/S6a-bg-green-idle.png)
+![S6b](screenshots/S6b-bg-switched.png)
+
+**S7: Canary: `make canary-deploy TO=v2` gives ~10% on v2 (12%); `make canary-30` gives ~30% (28%)**
+![S7a](screenshots/S7a-canary-10.png)
+![S7b](screenshots/S7b-canary-30.png)
+
+**S8: Bad canary: `make canary-deploy TO=v3` puts a red ring on the orange pod with errors in the traffic bar; then `make canary-abort`, back to v1**
+![S8a](screenshots/S8a-canary-v3-errors.png)
+![S8b](screenshots/S8b-canary-aborted.png)
+
+**S9: `make e2e` ends with `ALL STRATEGIES PASSED`**
+![S9](screenshots/S9-e2e-passed.png)
+
 ### Grading
 | What | Marks |
 |---|---|
