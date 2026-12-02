@@ -15,7 +15,7 @@ spec:                          # desired state
   type: ClusterIP              # internal virtual IP
   selector:                    # which pods get the traffic
     app: color-backend         # backend pods...
-    slot: green                # ...of the live slot. This one line IS the switch.
+    slot: blue                # ...of the live slot. This one line IS the switch.
   ports:                       # port mapping list
     - name: http               # port name
       port: 80                 # Service port
