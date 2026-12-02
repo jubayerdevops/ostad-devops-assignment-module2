@@ -80,6 +80,12 @@ Number the problems in the order **you** found them.
 ![S3a](screenshots/S3a-recreate-gap.png)
 ![S3b](screenshots/S3b-recreate-v2.png)
 
+**S4: Rolling Update, `make upgrade TO=v2`: v1 (royalblue) and v2 (mediumseagreen) serving at the same time, no errors**
+![S4](screenshots/S4-rolling.png)
+
+**S5: Rolling Update, `make upgrade TO=v4`: the purple v4 pod never becomes ready, v1 keeps serving 100% (then `make undo`)**
+![S5](screenshots/S5-rolling-v4-stuck.png)
+
 ### Grading
 | What | Marks |
 |---|---|
