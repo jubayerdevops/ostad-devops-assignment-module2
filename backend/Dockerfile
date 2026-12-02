@@ -28,4 +28,4 @@ EXPOSE 8080
 # never run as root
 USER nonroot:nonroot
 # the program to start
-ENTRYPOINT ["/color-backend"]
+ENTRYPOINT ["/app/color-backend"]
