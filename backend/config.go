@@ -21,7 +21,7 @@ func LoadConfig(getenv func(string) string) (Config, error) {
 	cfg := Config{
 		Version: valueOr(getenv("VERSION"), "v1"),
 		Color:   valueOr(getenv("COLOR"), "royalblue"),
-		Port:    valueOr(getenv("PORT"), "8000"),
+		Port:    valueOr(getenv("PORT"), "8080"),
 	}
 
 	delay, err := time.ParseDuration(valueOr(getenv("STARTUP_DELAY"), "0s"))
