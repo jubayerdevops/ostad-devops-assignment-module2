@@ -46,7 +46,7 @@ func (a *App) Routes() http.Handler {
 func (a *App) handleColor(w http.ResponseWriter, _ *http.Request) {
 	resp := ColorResponse{Version: a.cfg.Version, Color: a.cfg.Color, Pod: a.podName, ServedAt: time.Now().UTC()}
 	status := http.StatusOK
-	if a.random() > a.cfg.ErrorRate {
+	if a.random() < a.cfg.ErrorRate {
 		resp.Error = "simulated failure"
 		status = http.StatusInternalServerError
 	}
