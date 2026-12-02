@@ -13,7 +13,6 @@ spec:                          # desired state
   type: ClusterIP              # internal virtual IP
   selector:                    # which pods get the traffic
     app: color-backend         # backend pods...
-    track: stable              # ...of the serving track
   ports:                       # port mapping list
     - name: http               # port name
       port: 80                 # Service port
