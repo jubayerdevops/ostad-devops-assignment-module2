@@ -49,7 +49,7 @@ Number the problems in the order **you** found them.
 | Problem # | File | Line(s) | What was wrong | How I fixed it | How I found it (command / symptom) |
 |---|---|---|---|---|---|
 | 1 | frontend/package.json | 8 | The build script ran `vite build --outDir build`, so the bundle went to `/web/build`, but `dashboard/Dockerfile` copies `/web/dist`. | Changed `--outDir build` to `--outDir dist`. `dist` is Vite's default and is also what the Dockerfile and `.dockerignore` expect. | `make up` → dashboard image build failed at `COPY --from=web /web/dist /static`: `"/web/dist": not found`. The `npm run build` log showed `build/index.html`. |
-| 2 | | | | | |
+| 2 | Makefile | 9 | `NS ?= color-demos`, but every manifest, the docs and the e2e test use the namespace `color-demo`. kubectl refused to apply objects whose `metadata.namespace` differed from `-n`. | Changed it to `NS ?= color-demo`. The manifests were left as they are, because the namespace must not be renamed. | `make up` → `kubectl -n color-demos apply -f k8s/base/` → `the namespace from the provided object "color-demo" does not match the namespace "color-demos"` |
 | 3 | | | | | |
 | 4 | | | | | |
 | 5 | | | | | |

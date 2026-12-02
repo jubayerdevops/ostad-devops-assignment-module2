@@ -6,7 +6,7 @@
 # Name of the kind cluster (must match `name:` in kind/cluster.yaml).
 CLUSTER ?= deploy-demo
 # Namespace that holds the whole demo.
-NS ?= color-demos
+NS ?= color-demo
 # kind version installed by `make kind-install` (the version this repo was tested with).
 KIND_VERSION ?= v0.33.0
 # kubectl always talks to OUR cluster and namespace, whatever your current context is.
