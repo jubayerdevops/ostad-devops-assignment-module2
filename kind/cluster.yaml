@@ -9,7 +9,7 @@ name: deploy-demo                      # cluster name → kubectl context become
 nodes:                                 # list of nodes (each one is a Docker container)
   - role: control-plane                # node 1: runs the API server, scheduler, etcd, controllers
     extraPortMappings:                 # publish ports of this node container on your laptop
-      - containerPort: 30008           # NodePort of the dashboard Service inside the node
+      - containerPort: 30080           # NodePort of the dashboard Service inside the node
         hostPort: 30080                # same port on localhost → http://localhost:30080
         protocol: TCP                  # plain TCP (HTTP and WebSocket both ride on it)
   - role: worker                       # node 2: runs application pods
