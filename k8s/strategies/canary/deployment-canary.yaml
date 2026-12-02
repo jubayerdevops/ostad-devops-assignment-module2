@@ -25,7 +25,7 @@ spec:                                   # desired state
     spec:                               # pod specification
       terminationGracePeriodSeconds: 30 # after SIGTERM, wait up to 30 s before SIGKILL
       containers:                       # containers in the pod
-        - name: canary                  # container name
+        - name: app                  # container name
           image: color-backend:v2       # the candidate version (v3 = a bad candidate)
           imagePullPolicy: IfNotPresent # use the image loaded into kind
           ports:                        # ports the container listens on
