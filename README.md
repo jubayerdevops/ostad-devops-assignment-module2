@@ -53,7 +53,7 @@ Number the problems in the order **you** found them.
 | 3 | dashboard/Dockerfile | 27-28 | `ENV LISTEN=:8081` / `EXPOSE 8081` made the Go server listen on 8081, but the Deployment's `containerPort: 8080` (named `http`) is what the readiness probe and the Service `targetPort: http` use. The probe got `connection refused` and the pod never became Ready. | Set `LISTEN=:8080` and `EXPOSE 8080`, so the image matches the port the Deployment declares. | `make dashboard` → `rollout status` timed out. `kubectl -n color-demo get pods` → `0/1 Running`. `describe pod` → `Readiness probe failed: Get "http://10.244.2.3:8080/healthz": connect: connection refused`. `kubectl logs` → `dashboard on :8081`. |
 | 4 | dashboard/Dockerfile | 27 | `ENV STATIC_DIR=/web`, but line 26 copies the built frontend to `/static`. `/web` only exists in the node build stage, not in the final distroless image, so the server had no files to serve. | Set `STATIC_DIR=/static`, the folder the frontend is actually copied to. | Reading the Dockerfile while fixing #3: `COPY --from=web /web/dist /static` vs `ENV STATIC_DIR=/web`. The symptom is a 404 on `/` instead of the dashboard page. |
 | 5 | kind/cluster.yaml | 12 | `extraPortMappings.containerPort: 30008`: Docker forwarded localhost:30080 to port 30008 inside the node, but the dashboard Service's `nodePort` is 30080. Nothing listened on 30008, so the connection was reset. | Set `containerPort: 30080` to match the Service's nodePort, then recreated the cluster (`make cluster-down && make up`), because port mappings are only applied at cluster creation. | Browser → `ERR_CONNECTION_RESET` on http://localhost:30080. `docker ps` → `0.0.0.0:30080->30008/tcp`, but `kubectl get svc color-dashboard` → `80:30080/TCP`. |
-| 6 | | | | | |
+| 6 | frontend/src/socket.ts | 4-5 | `wsUrl` built the WebSocket address from `location.hostname`, which drops the port. On http://localhost:30080 it connected to `ws://localhost/ws` (port 80) instead of `ws://localhost:30080/ws`, so the badge never became "live". | Used `location.host` (hostname **plus** port) in both the `Pick<Location, ...>` type and the template string. It still works behind an ALB on 80/443, where `host` has no port. | Browser DevTools Console: `WebSocket connection to 'ws://localhost/ws' failed: ... Unexpected response code: 404`. The page itself was on port 30080. |
 | 7 | | | | | |
 | 8 | | | | | |
 | 9 | | | | | |
@@ -67,6 +67,14 @@ Number the problems in the order **you** found them.
 | 17 | | | | | |
 | 18 | | | | | |
 | 19 | | | | | |
+
+### My screenshots
+
+**S1: `make up` finishes with `Dashboard ready`**
+![S1](screenshots/S1-make-up.png)
+
+**S2: `kubectl get pods,svc -n color-demo`, dashboard pod `1/1 Running`**
+![S2](screenshots/S2-pods-svc.png)
 
 ### Grading
 | What | Marks |
