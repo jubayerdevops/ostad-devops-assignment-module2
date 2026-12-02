@@ -20,7 +20,7 @@ ARG COLOR=royalblue
 ARG ERROR_RATE=0
 ARG NEVER_READY=false
 # turn the build args into environment variables the program reads at runtime
-ENV VERSION=${VERSION} COLOUR=${COLOR} ERROR_RATE=${ERROR_RATE} NEVER_READY=${NEVER_READY}
+ENV VERSION=${VERSION} COLOR=${COLOR} ERROR_RATE=${ERROR_RATE} NEVER_READY=${NEVER_READY}
 # copy just the compiled binary from stage 1
 COPY --from=build /out/color-backend /app/color-backend
 # documentation only: the app listens on 8080

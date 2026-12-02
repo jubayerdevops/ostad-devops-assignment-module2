@@ -56,7 +56,7 @@ Number the problems in the order **you** found them.
 | 6 | frontend/src/socket.ts | 4-5 | `wsUrl` built the WebSocket address from `location.hostname`, which drops the port. On http://localhost:30080 it connected to `ws://localhost/ws` (port 80) instead of `ws://localhost:30080/ws`, so the badge never became "live". | Used `location.host` (hostname **plus** port) in both the `Pick<Location, ...>` type and the template string. It still works behind an ALB on 80/443, where `host` has no port. | Browser DevTools Console: `WebSocket connection to 'ws://localhost/ws' failed: ... Unexpected response code: 404`. The page itself was on port 30080. |
 | 7 | backend/Dockerfile | 31 | `ENTRYPOINT ["/color-backend"]`, but line 25 copies the binary to `/app/color-backend`. The container could not start, so every backend pod went into CrashLoopBackOff. | Set `ENTRYPOINT ["/app/color-backend"]` to match the COPY destination. | `make rolling-start` → `exceeded its progress deadline`. `kubectl get pods` → `CrashLoopBackOff`. `kubectl describe pod` → `exec: "/color-backend": stat /color-backend: no such file or directory` |
 | 8 | | | | | |
-| 9 | | | | | |
+| 9 | backend/Dockerfile | 23 | `ENV ... COLOUR=${COLOR}`: the build arg was stored in an env var named `COLOUR`, but `config.go` reads `getenv("COLOR")`. Every version fell back to the default royalblue, so v1–v4 all looked the same. | Renamed it to `COLOR=${COLOR}` in the `ENV` line. The Go code, Makefile build args and docs all use `COLOR`. | `docker build --build-arg COLOR=mediumseagreen backend && docker run --rm test-backend` → log still said `(royalblue)`. After the fix it says `(mediumseagreen)`. |
 | 10 | | | | | |
 | 11 | | | | | |
 | 12 | | | | | |
